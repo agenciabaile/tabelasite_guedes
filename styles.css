@@ -1,0 +1,531 @@
+/* ====== Base (herdado de AA_SITEIPHONE/BASE/styles.css) ====== */
+:root {
+  --bg: #0a0a0c;
+  --bg-alt: #111114;
+  --surface: #16161a;
+  --surface-2: #1d1d22;
+  --border: #26262d;
+  --text: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --accent: #e4e4e7;
+  --accent-strong: #ffffff;
+  --focus: #7dd3fc;
+  --accent-info: #38bdf8;
+  --green: #4ade80;
+  --warn: #fbbf24;
+  --danger: #ef4444;
+  --apple: #c4b5fd;
+  --xiaomi: #fdba74;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-lg: 22px;
+  --container: 1120px;
+  --font: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overscroll-behavior: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-feature-settings: "ss01", "ss02";
+  font-variation-settings: "opsz" 16, "wght" 400;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3 {
+  font-variation-settings: "opsz" 36, "wght" 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+code {
+  font-family: "Consolas", "Menlo", "SF Mono", monospace;
+  font-size: 0.85em;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--text);
+  color: var(--bg);
+  padding: 8px 12px;
+  border-radius: 8px;
+  z-index: 100;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+
+/* ====== Botões ====== */
+.btn,
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-variation-settings: "opsz" 16, "wght" 500;
+  font-size: 15px;
+  border: 1px solid transparent;
+  transition:
+    background 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 220ms ease;
+  cursor: pointer;
+  letter-spacing: -0.01em;
+}
+button { background: var(--text); color: var(--bg); }
+button:hover { background: var(--accent-strong); transform: translateY(-1px); }
+button:active { transform: translateY(0) scale(0.98); }
+button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+button:disabled,
+button[disabled] {
+  /* Estado desabilitado (durante o request ao Apps Script).
+     Mantém o botão visível mas sem hover/click, e tira o
+     translateY pra parecer "carregando". */
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  pointer-events: none;
+}
+button.secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+button.secondary:hover {
+  background: var(--surface-2);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+button.danger:hover { background: #f87171; }
+
+/* ====== Header (fixo, com blur) ====== */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  background: rgba(10, 10, 12, 0.72);
+  backdrop-filter: saturate(140%) blur(10px);
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  height: 64px;
+  padding: 0 24px;
+  max-width: var(--container);
+  margin: 0 auto;
+  width: 100%;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-variation-settings: "opsz" 24, "wght" 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.logo-mark {
+  width: 26px; height: 26px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.logo-text { font-size: 16px; }
+.site-nav {
+  display: flex;
+  gap: 4px;
+}
+.site-nav a {
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 15px;
+  transition: background 160ms ease, color 160ms ease;
+}
+.site-nav a:hover { color: var(--text); background: var(--surface); }
+@media (max-width: 720px) {
+  .site-nav { display: none; }
+  .logo-text { font-size: 15px; }
+}
+
+/* ====== Page wrapper (compensa header fixo) ====== */
+/* Coluna única — o .panels-wrap ocupa toda a largura
+   e centraliza os painéis vertical e horizontalmente. */
+.page {
+  padding-top: 64px;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center; /* centraliza verticalmente o filho */
+}
+
+.accent {
+  /* Gradiente branco→cinza pra destaques. Mantido aqui
+     caso o hero volte no futuro. */
+  background: linear-gradient(180deg, #ffffff, #a1a1aa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: opacity 280ms ease-in-out;
+}
+
+/* ====== Grid principal (entrada + preview) ====== */
+/* .panels-wrap é a segunda coluna do .page (grid). Como o pai
+   já é grid, o .panels-wrap precisa ser grid também (não pode
+   usar flex:1) — `place-items:center` centraliza o .grid
+   vertical e horizontalmente no espaço disponível. */
+.panels-wrap {
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  /* max-width limita a largura total; o section pai centraliza. */
+  max-width: 2560px;
+  width: 100%;
+  margin: 0;
+  /* Margem vertical generosa para garantir respiro mesmo em
+     telas pequenas onde o conteúdo não cabe no espaço vertical. */
+  padding: 32px 24px;
+}
+@media (max-width: 860px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+/* ====== Painéis (cards translúcidos da base) ====== */
+.panel {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  /* Altura fixa — não cresce quando o usuário cola muito
+     conteúdo ou quando o parser gera muitos itens. O scroll
+     fica dentro do textarea/.preview. */
+  height: 640px;
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
+              0 20px 40px -20px rgba(0, 0, 0, 0.4);
+  transition: border-color 220ms ease, transform 220ms cubic-bezier(0.32, 1.6, 0.4, 1);
+}
+.panel:focus-within {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.panel-title {
+  font-size: 17px;
+  font-variation-settings: "opsz" 24, "wght" 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.panel-title::before {
+  content: "";
+  width: 6px;
+  height: 18px;
+  background: linear-gradient(180deg, var(--text), var(--text-muted));
+  border-radius: 3px;
+}
+.panel-tag {
+  font-size: 12px;
+  font-variation-settings: "opsz" 14, "wght" 500;
+  letter-spacing: 0.02em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ====== Textarea ====== */
+textarea {
+  width: 100%;
+  /* Altura fixa (não min-height) e sem resize: o painel
+     tem altura fixa; o scroll do texto fica dentro do próprio
+     textarea. */
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  font-family: "Consolas", "Menlo", "SF Mono", monospace;
+  font-size: 15px;
+  resize: none;
+  line-height: 1.65;
+  outline: none;
+  transition: border-color 200ms ease, background 200ms ease, box-shadow 200ms ease;
+  letter-spacing: 0;
+}
+textarea::placeholder { color: var(--text-muted); }
+textarea:hover { border-color: rgba(255, 255, 255, 0.18); }
+textarea:focus {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 0 4px rgba(125, 211, 252, 0.10);
+}
+/* Scrollbar do textarea estilizada igual à do .preview (que
+   já tem o estilo). 8px, cinza (--surface-2), borda arredondada.
+   Sem isso, o browser usa o padrão do SO (Windows: cinza quadradão). */
+textarea {
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-2) transparent;
+}
+textarea::-webkit-scrollbar { width: 8px; }
+textarea::-webkit-scrollbar-thumb {
+  background: var(--surface-2);
+  border-radius: 4px;
+}
+textarea::-webkit-scrollbar-track { background: transparent; }
+
+/* ====== Actions (linha de botões) ====== */
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ====== Preview / Tabela ====== */
+.preview {
+  /* Altura fixa via flex (painel tem height fixo) + min-height:0
+     para o flex item poder encolher. Scroll interno quando o
+     número de itens excede o espaço. */
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-2) transparent;
+}
+.preview::-webkit-scrollbar { width: 8px; }
+.preview::-webkit-scrollbar-thumb {
+  background: var(--surface-2);
+  border-radius: 4px;
+}
+.empty {
+  color: var(--text-muted);
+  padding: 60px 24px;
+  text-align: center;
+  font-style: normal;
+  font-size: 14px;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: transparent;
+  font-size: 14px;
+}
+thead th {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  text-align: left;
+  padding: 12px 14px;
+  font-weight: 500;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 1;
+}
+tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  vertical-align: middle;
+}
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr {
+  transition: background 160ms ease;
+}
+tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
+td:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-variation-settings: "opsz" 16, "wght" 500;
+  color: var(--text);
+  font-feature-settings: "tnum";
+}
+td:first-child, td:nth-child(2) { width: 1%; white-space: nowrap; }
+
+/* ====== Badges (paleta neutra com leve distinção) ====== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-variation-settings: "opsz" 14, "wght" 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  background: var(--surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+/* Quando dois badges ficam na mesma célula (categoria + subcategoria),
+   o segundo ganha um espaço à esquerda pra não colar no primeiro. */
+.badge + .badge {
+  margin-left: 6px;
+}
+.badge::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.7;
+}
+.badge-seminovo {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.badge-vitrine {
+  background: rgba(125, 211, 252, 0.10);
+  color: var(--focus);
+  border-color: rgba(125, 211, 252, 0.28);
+}
+.badge-lacrado {
+  background: rgba(255, 255, 255, 0.10);
+  color: var(--accent-strong);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.badge-outro {
+  background: var(--surface);
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+.badge-apple {
+  background: rgba(196, 181, 253, 0.08);
+  color: var(--apple);
+  border-color: rgba(196, 181, 253, 0.20);
+}
+.badge-xiaomi {
+  background: rgba(253, 186, 116, 0.08);
+  color: var(--xiaomi);
+  border-color: rgba(253, 186, 116, 0.20);
+}
+
+/* ====== Toast ====== */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--text);
+  color: var(--bg);
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-variation-settings: "opsz" 16, "wght" 600;
+  font-size: 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5),
+              0 0 0 1px rgba(255, 255, 255, 0.06);
+  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 100;
+  pointer-events: none;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ====== Animações sutis (entrada) ====== */
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.panel { animation: panelIn 360ms cubic-bezier(0.32, 1.2, 0.4, 1) both; }
+.panel:nth-of-type(2) { animation-delay: 80ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

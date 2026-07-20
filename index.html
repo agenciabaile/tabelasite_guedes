@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATUALIZAR VALORES DO SITE | GUEDES CELL | POR AGÊNCIA BAILE</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f4f4f5'%3E%3Cpath d='M17.5 2.5h-11A2 2 0 0 0 4.5 4.5v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-15a2 2 0 0 0-2-2zm-5.5 18.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm5-4H7V5h10v12z'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="ATUALIZAR VALORES DO SITE | GUEDES CELL | POR AGÊNCIA BAILE — Página inicial">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+            <path d="M11 18h2"></path>
+          </svg>
+        </span>
+        <span class="logo-text">ATUALIZAR VALORES DO SITE | GUEDES CELL | POR AGÊNCIA BAILE</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Principal"></nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <section class="container panels-wrap">
+      <div class="grid">
+        <!-- ENTRADA -->
+        <div id="entrada" class="panel">
+          <header class="panel-head">
+            <h2 class="panel-title">Cole aqui sua tabela de valores</h2>
+            <span class="panel-tag">colar</span>
+          </header>
+          <textarea id="input" placeholder="Cole aqui a lista da sua loja"></textarea>
+
+          <div class="actions">
+            <button onclick="parseInput()">Converter</button>
+            <button class="secondary" onclick="loadSample()">Carregar exemplo</button>
+            <button class="danger" onclick="clearAll()">Limpar</button>
+          </div>
+        </div>
+
+        <!-- SAÍDA -->
+        <div id="preview" class="panel">
+          <header class="panel-head">
+            <h2 class="panel-title">Pré-visualização</h2>
+            <span class="panel-tag" data-preview-count>0 itens</span>
+          </header>
+          <div class="preview" id="preview-body">
+            <div class="empty">Cole uma lista ao lado e clique em <b>Converter</b>.</div>
+          </div>
+
+          <div class="actions">
+            <button onclick="sendToSheets()" data-send-btn>Atualizar valores do Site</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./script.js?v=2" defer></script>
+</body>
+</html>
